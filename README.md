@@ -4,13 +4,39 @@ Claude CodeとCodex向けの動画制作スキル集です。企画、撮影準�
 
 ## インストール
 
+インストール方法は2通りあります。どちらでも同じ6本のスキルが入ります。
+
+### プラグインとして入れる（推奨）
+
+6本をまとめてインストール・更新・削除できます。Claude Codeでは `video-production:video-director` のようにプラグイン名の名前空間が付くため、他のスキルと名前が衝突しません。
+
+Claude Code:
+
+```sh
+claude plugin marketplace add 53able/video-production-skills
+claude plugin install video-production@video-production-skills
+```
+
+更新は `claude plugin update video-production@video-production-skills` で行います。Claude Code内では `/plugin install video-production --marketplace 53able/video-production-skills` でもインストールできます（2.1.275以降）。
+
+Codex:
+
+```sh
+codex plugin marketplace add 53able/video-production-skills
+codex plugin add video-production@video-production-skills
+```
+
+更新は `codex plugin marketplace upgrade video-production-skills` を実行してから、`codex plugin add video-production@video-production-skills` をもう一度実行します。
+
+### Skills CLIで入れる
+
 Node.js 22.20以降が必要です。動画制作で使うプロジェクトのルートで、[VercelのSkills CLI](https://github.com/vercel-labs/skills)を実行してください。
 
 ```sh
 npx skills add 53able/video-production-skills --skill '*' -a claude-code -a codex -y
 ```
 
-6本すべてを現在のプロジェクトにインストールします。Claude Codeだけで使うなら `-a claude-code`、Codexだけなら `-a codex` を指定します。複数のプロジェクトで使う場合は `-g` を追加してください。
+6本すべてを現在のプロジェクトにインストールします。Claude Codeだけで使うなら `-a claude-code`、Codexだけなら `-a codex` を指定します。複数のプロジェクトで使う場合は `-g` を追加してください。この方法では名前空間は付かず、スキル名は `video-director` などのままです。
 
 インストール前に対象スキルを確認できます。
 
@@ -31,11 +57,24 @@ npx skills add 53able/video-production-skills --list
 
 ## 使い方
 
-インストール先のプロジェクトでClaude CodeまたはCodexを開き、使いたいスキル名と依頼を伝えます。
+インストール先のプロジェクトでClaude CodeまたはCodexを開き、使いたいスキル名と依頼を伝えます。プラグインとして入れたClaude Codeでは、スラッシュコマンドとして `/video-production:video-director` のように呼び出すこともできます。
 
 > video-director を使って、スマホ1台で撮る結婚式の撮影計画を作ってください。二次会で5分間上映します。
 
 `video-edit-review` で同梱スクリプトによる素材計測を行うには、`python3`、`ffmpeg`、`ffprobe` がパスに通っている必要があります。
+
+## 開発者向け
+
+リポジトリ直下がプラグインのルートを兼ねており、`skills/` をClaude Code、Codex、Skills CLIで共有しています。
+
+| ファイル | 用途 |
+| --- | --- |
+| `.claude-plugin/plugin.json` | Claude Code用のプラグイン定義 |
+| `.claude-plugin/marketplace.json` | Claude Code用のマーケットプレイス定義 |
+| `.codex-plugin/plugin.json` | Codex用のプラグイン定義 |
+| `.agents/plugins/marketplace.json` | Codex用のマーケットプレイス定義 |
+
+リリース時は、`.claude-plugin/plugin.json` と `.codex-plugin/plugin.json` の `version` を同じ値に上げてください。Claude Codeの定義は `claude plugin validate .` で検証できます。
 
 ## ライセンス
 
