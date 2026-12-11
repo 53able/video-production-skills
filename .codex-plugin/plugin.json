@@ -1,0 +1,28 @@
+{
+  "name": "video-production",
+  "version": "0.1.0",
+  "description": "動画制作の企画、撮影準備、当日の撮影、編集・公開前の確認を支援するスキル集",
+  "author": {
+    "name": "Go Tadano",
+    "url": "https://github.com/53able"
+  },
+  "homepage": "https://github.com/53able/video-production-skills",
+  "repository": "https://github.com/53able/video-production-skills",
+  "license": "MIT",
+  "keywords": ["video", "production", "filming", "editing", "skills"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Video Production",
+    "shortDescription": "動画の企画から撮影、編集・公開前の確認まで",
+    "longDescription": "動画制作の企画、撮影準備、当日の撮影、編集・公開前の確認を支援するスキル集。依頼と手元素材を整理して必要な工程を選び、企画、台本・ショットリスト、試し撮り、撮影当日の判断、素材計測とカット指示、試写までを進めます。",
+    "developerName": "Go Tadano",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/53able/video-production-skills",
+    "defaultPrompt": [
+      "スマホ1台で撮る結婚式の撮影計画を作って",
+      "この企画を撮影順のショットリストにして",
+      "手元の素材を計測してカット指示を作って"
+    ]
+  }
+}

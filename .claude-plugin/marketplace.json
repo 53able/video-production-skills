@@ -1,0 +1,17 @@
+{
+  "name": "video-production-skills",
+  "owner": {
+    "name": "Go Tadano",
+    "url": "https://github.com/53able"
+  },
+  "description": "動画制作の企画、撮影準備、当日の撮影、編集・公開前の確認を支援するスキル集",
+  "plugins": [
+    {
+      "name": "video-production",
+      "source": "./",
+      "description": "動画制作の企画、撮影準備、当日の撮影、編集・公開前の確認を支援するスキル集",
+      "category": "productivity",
+      "homepage": "https://github.com/53able/video-production-skills"
+    }
+  ]
+}
