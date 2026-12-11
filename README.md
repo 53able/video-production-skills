@@ -55,6 +55,35 @@ npx skills add 53able/video-production-skills --list
 | [`video-shoot-direction`](skills/video-shoot-direction/SKILL.md) | カメラ位置、収録する音、録画の開始・終了、撮れない場合の代替を決める |
 | [`video-edit-review`](skills/video-edit-review/SKILL.md) | 素材を計測し、カット指示、下書きの書き出し、試写を進める |
 
+## ワークフロー
+
+`video-director` が依頼と手元の素材を確認し、必要な工程だけを選びます。選ばれた工程は上から順に進み、矢印のラベルの情報を次の工程に渡します。企画が決まっていれば台本・撮影計画から、撮影済みの素材があれば編集から始められます。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TB
+  request["依頼と手元の素材"] --> director["<b>video-director</b><br>必要な工程を選ぶ"]
+  director -->|"手元の情報に合う<br>工程から始める"| flow
+
+  subgraph flow["制作工程（必要なものだけ使う）"]
+    direction TB
+    concept["<b>video-concept</b><br>企画"]
+    preproduction["<b>video-preproduction</b><br>台本・撮影計画"]
+    stage["<b>video-stage-setup</b><br>試し撮り・試し録り"]
+    shoot["<b>video-shoot-direction</b><br>当日の撮影指示"]
+    edit["<b>video-edit-review</b><br>編集・公開前の確認"]
+
+    concept -->|"意図・視聴者<br>話の流れ・目標尺"| preproduction
+    preproduction -->|"ピッチ・構成・台本<br>撮影順ショットリスト"| stage
+    stage -->|"試した結果と<br>撮り方の変更"| shoot
+    shoot -->|"撮影済みの素材"| edit
+  end
+
+  edit --> output["完成版と公開の判断"]
+```
+
+複数の工程にまたがる場合、受け渡す情報は一つのMarkdownファイル（例「撮影計画.md」）にまとめ、各スキルが担当する欄を更新します。書式は [制作ノートの書式](skills/video-director/references/handoff.md) を参照してください。1工程だけの相談なら、`video-director` を通さず各スキルを直接使えます。
+
 ## 使い方
 
 インストール先のプロジェクトでClaude CodeまたはCodexを開き、使いたいスキル名と依頼を伝えます。プラグインとして入れたClaude Codeでは、スラッシュコマンドとして `/video-production:video-director` のように呼び出すこともできます。
