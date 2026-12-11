@@ -1,0 +1,20 @@
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TB
+  request["依頼と手元の素材"] --> director["<b>video-director</b><br>必要な工程を選ぶ"]
+  director -->|"手元の情報に合う<br>工程から始める"| flow
+
+  subgraph flow["制作工程（必要なものだけ使う）"]
+    direction TB
+    concept["<b>video-concept</b><br>企画"]
+    preproduction["<b>video-preproduction</b><br>台本・撮影計画"]
+    stage["<b>video-stage-setup</b><br>試し撮り・試し録り"]
+    shoot["<b>video-shoot-direction</b><br>当日の撮影指示"]
+    edit["<b>video-edit-review</b><br>編集・公開前の確認"]
+
+    concept -->|"意図・視聴者<br>話の流れ・目標尺"| preproduction
+    preproduction -->|"ピッチ・構成・台本<br>撮影順ショットリスト"| stage
+    stage -->|"試した結果と<br>撮り方の変更"| shoot
+    shoot -->|"撮影済みの素材"| edit
+  end
+
+  edit --> output["完成版と公開の判断"]
