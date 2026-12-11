@@ -59,28 +59,11 @@ npx skills add 53able/video-production-skills --list
 
 `video-director` が依頼と手元の素材を確認し、必要な工程だけを選びます。選ばれた工程は上から順に進み、矢印のラベルの情報を次の工程に渡します。企画が決まっていれば台本・撮影計画から、撮影済みの素材があれば編集から始められます。
 
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
-flowchart TB
-  request["依頼と手元の素材"] --> director["<b>video-director</b><br>必要な工程を選ぶ"]
-  director -->|"手元の情報に合う<br>工程から始める"| flow
+<p align="center">
+  <img src="docs/workflow.png" width="302" alt="video-director が依頼と手元の素材から始める工程を選ぶ。工程は企画、台本・撮影計画、試し撮り・試し録り、当日の撮影指示、編集・公開前の確認の順に進み、それぞれ意図・視聴者・話の流れ・目標尺、ピッチ・構成・台本・撮影順ショットリスト、試した結果と撮り方の変更、撮影済みの素材を次の工程へ渡す。最後に完成版と公開を判断する。">
+</p>
 
-  subgraph flow["制作工程（必要なものだけ使う）"]
-    direction TB
-    concept["<b>video-concept</b><br>企画"]
-    preproduction["<b>video-preproduction</b><br>台本・撮影計画"]
-    stage["<b>video-stage-setup</b><br>試し撮り・試し録り"]
-    shoot["<b>video-shoot-direction</b><br>当日の撮影指示"]
-    edit["<b>video-edit-review</b><br>編集・公開前の確認"]
-
-    concept -->|"意図・視聴者<br>話の流れ・目標尺"| preproduction
-    preproduction -->|"ピッチ・構成・台本<br>撮影順ショットリスト"| stage
-    stage -->|"試した結果と<br>撮り方の変更"| shoot
-    shoot -->|"撮影済みの素材"| edit
-  end
-
-  edit --> output["完成版と公開の判断"]
-```
+図のソースは [docs/workflow.mmd](docs/workflow.mmd) です。更新したら `npx @mermaid-js/mermaid-cli -i docs/workflow.mmd -o docs/workflow.png -s 2 -b white` で画像を書き出し直してください。
 
 複数の工程にまたがる場合、受け渡す情報は一つのMarkdownファイル（例「撮影計画.md」）にまとめ、各スキルが担当する欄を更新します。書式は [制作ノートの書式](skills/video-director/references/handoff.md) を参照してください。1工程だけの相談なら、`video-director` を通さず各スキルを直接使えます。
 
